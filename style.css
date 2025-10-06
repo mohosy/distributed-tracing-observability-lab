@@ -1,0 +1,118 @@
+:root {
+  --bg: #080d14;
+  --panel: #121b2a;
+  --line: #31465f;
+  --text: #eef4ff;
+  --muted: #b0c2da;
+  --accent: #86f0c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 14% 0%, #273b56, #070c13 42%), linear-gradient(180deg, #0b1320, #070c12);
+}
+
+.layout {
+  min-height: 100vh;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 360px 1fr;
+}
+
+.panel,
+.workspace {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.72rem;
+}
+
+.workspace {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.full { grid-column: span 2; }
+
+h1 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.82rem); }
+p { margin: 0; color: var(--muted); line-height: 1.35; }
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+input,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0b1522;
+  color: var(--text);
+  padding: 0.55rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.54rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.value {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0a1320;
+  padding: 0.72rem;
+}
+
+.card h2 { margin: 0 0 0.45rem; font-size: 1rem; }
+
+canvas {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  background: #09111b;
+}
+
+#serviceMap,
+#traceView {
+  height: 250px;
+}
+
+#timeline {
+  height: 230px;
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: 1fr; }
+  .full { grid-column: span 1; }
+  .actions { grid-template-columns: 1fr; }
+}

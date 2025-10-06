@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed Tracing Observability Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Distributed Tracing Observability Lab</h1>
+      <p>Simulate microservice traces, inspect critical paths, and observe SLO impact in real time.</p>
+
+      <label>
+        Traffic (req/s)
+        <input id="traffic" type="range" min="20" max="800" step="10" value="220" />
+        <span id="trafficValue" class="value"></span>
+      </label>
+
+      <label>
+        Service Count
+        <input id="serviceCount" type="range" min="4" max="10" value="6" />
+        <span id="serviceCountValue" class="value"></span>
+      </label>
+
+      <label>
+        Error Injection (%)
+        <input id="errorRate" type="range" min="0" max="25" step="0.5" value="3" />
+        <span id="errorRateValue" class="value"></span>
+      </label>
+
+      <label>
+        Tail Latency Multiplier
+        <input id="tail" type="range" min="1" max="4" step="0.1" value="1.8" />
+        <span id="tailValue" class="value"></span>
+      </label>
+
+      <div class="actions">
+        <button id="pause">Pause</button>
+        <button id="spike">Latency Spike</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <article class="card">
+        <h2>Service Map</h2>
+        <canvas id="serviceMap"></canvas>
+      </article>
+      <article class="card">
+        <h2>Trace Flame View</h2>
+        <canvas id="traceView"></canvas>
+      </article>
+      <article class="card full">
+        <h2>SLO Timeline</h2>
+        <canvas id="timeline"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
